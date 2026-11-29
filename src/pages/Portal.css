@@ -1,0 +1,1322 @@
+
+/* =====================================================
+   STUDENT PORTAL — MIDNIGHT BLUE PRO
+   Complete Dark UI Redesign
+===================================================== */
+
+.student-portal {
+  --sp-bg: #080f1d;
+  --sp-surface: #111e32;
+  --sp-surface-2: #172842;
+  --sp-surface-3: #1d3453;
+
+  --sp-border: #2b4160;
+  --sp-border-soft: rgba(151, 184, 235, .14);
+
+  --sp-text: #f3f6ff;
+  --sp-text-secondary: #c0cde0;
+  --sp-muted: #91a3bd;
+
+  --sp-blue: #8eb4ff;
+  --sp-cyan: #83d5e8;
+  --sp-green: #7dd6ad;
+  --sp-amber: #f0c783;
+  --sp-red: #ff9d9d;
+
+  direction: rtl;
+  min-height: 100vh;
+  margin: -1px;
+  padding: 28px clamp(14px, 3vw, 40px) 24px;
+
+  color: var(--sp-text);
+
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(54, 91, 160, .17), transparent 36%),
+    radial-gradient(ellipse at 5% 55%, rgba(28, 91, 120, .09), transparent 32%),
+    #080f1d;
+
+  font-family: inherit;
+  overflow-x: hidden;
+}
+
+.student-portal *,
+.student-portal *::before,
+.student-portal *::after {
+  box-sizing: border-box;
+}
+
+.student-portal button,
+.student-portal input,
+.student-portal select,
+.student-portal textarea {
+  font-family: inherit;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+.sp-animate {
+  opacity: 0;
+  animation: spRise .65s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation-delay: calc(80ms + var(--item-index, 0) * 75ms);
+}
+
+@keyframes spRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.sp-header {
+  position: relative;
+  isolation: isolate;
+
+  max-width: 1440px;
+  min-height: 78px;
+  margin: 0 auto 28px;
+  padding: 13px 21px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background: #111f35;
+  border: 1px solid #2c4364;
+  border-radius: 16px;
+
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+.sp-header::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 17px;
+  bottom: 17px;
+  width: 3px;
+  border-radius: 5px 0 0 5px;
+  background: #79a5ff;
+}
+
+.sp-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.sp-brand-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+
+  display: grid;
+  place-items: center;
+
+  color: #b9d1ff;
+  background: #203757;
+  border: 1px solid #3c5b83;
+  border-radius: 13px;
+}
+
+.sp-brand-name {
+  display: block;
+  margin-top: 4px;
+  color: #f5f8ff;
+  font-size: .98rem;
+  font-weight: 850;
+}
+
+.sp-eyebrow {
+  display: block;
+  color: #9bbcff;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.sp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-header-btn {
+  min-height: 41px;
+  padding: 0 15px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: #e0eaff;
+  background: #1b304e;
+  border: 1px solid #3b567b;
+  border-radius: 10px;
+
+  font-size: .79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.sp-header-btn:hover {
+  color: #fff;
+  background: #29466d;
+  border-color: #729be0;
+  transform: translateY(-2px);
+}
+
+.sp-header-btn.sp-logout {
+  color: #ffc0c0;
+  background: #352630;
+  border-color: #68414b;
+}
+
+.sp-header-btn.sp-logout:hover {
+  color: #fff;
+  background: #58333e;
+  border-color: #b46a77;
+}
+
+/* =====================================================
+   WELCOME
+===================================================== */
+
+.sp-welcome {
+  position: relative;
+  isolation: isolate;
+
+  max-width: 1440px;
+  min-height: 180px;
+  margin: 0 auto 22px;
+  padding: 32px 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(115deg, #1b3458 0%, #142844 55%, #11233b 100%);
+
+  border: 1px solid #36547b;
+  border-radius: 20px;
+
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .22);
+}
+
+.sp-welcome::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  left: -80px;
+  top: -150px;
+  border: 1px solid rgba(160, 193, 255, .12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(160, 193, 255, .025),
+    0 0 0 75px rgba(160, 193, 255, .018);
+}
+
+.sp-welcome-content {
+  position: relative;
+  z-index: 1;
+}
+
+.sp-welcome-label {
+  color: #b2ccff;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.sp-welcome h1 {
+  margin: 11px 0 9px;
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.sp-welcome p {
+  margin: 0;
+  color: #c1d0e7;
+  font-size: .88rem;
+  line-height: 2;
+}
+
+.sp-welcome-decoration {
+  position: absolute;
+  left: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(180, 207, 255, .15);
+  pointer-events: none;
+}
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.sp-stats {
+  max-width: 1440px;
+  margin: 0 auto 39px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sp-stat-card {
+  min-height: 112px;
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  background: linear-gradient(145deg, #172943, #111e32);
+  border: 1px solid #2b4160;
+  border-radius: 16px;
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .15);
+  transition: .2s ease;
+}
+
+.sp-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #46648d;
+}
+
+.sp-stat-icon {
+  width: 47px;
+  height: 47px;
+  flex: 0 0 47px;
+
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+
+.sp-stat-icon.blue,
+.sp-service-icon.blue {
+  color: #b4ceff;
+  background: rgba(91, 133, 218, .19);
+  border: 1px solid rgba(131, 169, 255, .16);
+}
+
+.sp-stat-icon.cyan {
+  color: #9ae4ef;
+  background: rgba(75, 171, 190, .16);
+  border: 1px solid rgba(131, 220, 235, .13);
+}
+
+.sp-stat-icon.amber,
+.sp-service-icon.amber {
+  color: #ffdaa1;
+  background: rgba(210, 157, 82, .16);
+  border: 1px solid rgba(233, 189, 120, .15);
+}
+
+.sp-stat-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sp-stat-info span {
+  color: #b5c4d9;
+  font-size: .79rem;
+  line-height: 1.8;
+}
+
+.sp-stat-info strong {
+  color: #fff;
+  font-size: 1.38rem;
+  font-weight: 850;
+}
+
+.sp-stat-info .sp-stat-money {
+  font-size: clamp(.98rem, 1.5vw, 1.22rem);
+}
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.sp-section {
+  max-width: 1440px;
+  margin: 0 auto 40px;
+}
+
+.sp-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.sp-section-heading h2 {
+  margin: 5px 0 6px;
+  color: #f5f8ff;
+  font-size: 1.23rem;
+  font-weight: 850;
+}
+
+.sp-section-heading p {
+  margin: 0;
+  color: #a8b8ce;
+  font-size: .81rem;
+  line-height: 1.8;
+}
+
+.sp-section-counter {
+  padding: 8px 13px;
+  color: #c7dcff;
+  background: #1b304e;
+  border: 1px solid #3b567b;
+  border-radius: 10px;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   TERM CARDS
+===================================================== */
+
+.sp-term-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.sp-term-card {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 1.5fr);
+  gap: 24px;
+
+  padding: 23px;
+
+  background: linear-gradient(145deg, #14243b, #101d30);
+  border: 1px solid #2c4260;
+  border-radius: 18px;
+
+  box-shadow: 0 9px 26px rgba(0, 0, 0, .16);
+  transition: .22s ease;
+}
+
+.sp-term-card:hover {
+  border-color: #4b6b98;
+  box-shadow: 0 13px 30px rgba(0, 0, 0, .22);
+}
+
+.sp-term-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sp-term-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.sp-term-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+
+  display: grid;
+  place-items: center;
+
+  color: #b9d2ff;
+  background: #203858;
+  border: 1px solid #3a5882;
+  border-radius: 13px;
+}
+
+.sp-term-instrument {
+  color: #a7c5ff;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.sp-term-title h3 {
+  margin: 5px 0 0;
+  color: #f5f8ff;
+  font-size: 1.08rem;
+  font-weight: 850;
+}
+
+.sp-term-dates {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: #b5c4d9;
+  font-size: .79rem;
+}
+
+.sp-term-dates svg {
+  color: #9dbbfa;
+}
+
+.sp-term-progress {
+  margin-top: 25px;
+}
+
+.sp-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #b7c5d9;
+  font-size: .78rem;
+}
+
+.sp-progress-label strong {
+  color: #d6e5ff;
+}
+
+.sp-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #293d58;
+}
+
+.sp-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #628be8, #91c8ee);
+  transition: width .5s ease;
+}
+
+.sp-term-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.sp-payment-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.sp-payment-status.is-paid {
+  color: #91e4ba;
+}
+
+.sp-payment-status.is-unpaid {
+  color: #ffd18d;
+}
+
+.sp-term-session-count {
+  color: #a5b5ca;
+  font-size: .74rem;
+}
+
+/* =====================================================
+   VERTICAL SESSIONS
+===================================================== */
+
+.sp-sessions-side {
+  min-width: 0;
+  padding-right: 22px;
+  border-right: 1px solid #2a405d;
+}
+
+.sp-sessions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.sp-sessions-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e0eaff;
+}
+
+.sp-sessions-heading strong {
+  font-size: .88rem;
+}
+
+.sp-sessions-heading svg {
+  color: #a9c7ff;
+}
+
+.sp-sessions-heading > span {
+  padding: 5px 10px;
+  color: #c7dcff;
+  background: #1d3453;
+  border: 1px solid #36547a;
+  border-radius: 8px;
+  font-size: .76rem;
+}
+
+.sp-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sp-session-item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 13px;
+
+  background: #14243a;
+  border: 1px solid #2b405b;
+  border-radius: 12px;
+
+  transition: .2s ease;
+}
+
+.sp-session-item:hover {
+  background: #1a2e49;
+  border-color: #49688f;
+}
+
+.sp-session-number {
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  color: #c4d9ff;
+  background: #213958;
+  border: 1px solid #3b5c87;
+  border-radius: 10px;
+
+  font-size: .79rem;
+  font-weight: 800;
+}
+
+.sp-session-item.is-held .sp-session-number {
+  color: #a1e9c3;
+  background: #183b36;
+  border-color: #32685a;
+}
+
+.sp-session-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sp-session-content strong {
+  color: #f0f5ff;
+  font-size: .83rem;
+}
+
+.sp-session-date {
+  color: #a6bad6;
+  font-size: .72rem;
+}
+
+.sp-session-content p {
+  margin: 3px 0 0;
+  color: #c0ccdc;
+  font-size: .77rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.sp-session-status {
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: .69rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sp-session-status.done {
+  color: #a4e9c4;
+  background: #183b35;
+  border: 1px solid #2d6554;
+}
+
+.sp-session-status.waiting {
+  color: #ffdaa0;
+  background: #3b3021;
+  border: 1px solid #685333;
+}
+
+.sp-no-sessions {
+  padding: 23px 14px;
+  color: #a8bad3;
+  background: #14243a;
+  border: 1px dashed #3a5271;
+  border-radius: 11px;
+  text-align: center;
+  font-size: .8rem;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.sp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding: 46px 20px;
+
+  color: #a9c7ff;
+  background: #111f33;
+  border: 1px dashed #3b5272;
+  border-radius: 17px;
+  text-align: center;
+}
+
+.sp-empty strong {
+  color: #f0f5ff;
+  font-size: .96rem;
+}
+
+.sp-empty span {
+  color: #adbed4;
+  font-size: .8rem;
+}
+
+/* =====================================================
+   SERVICE CARDS
+===================================================== */
+
+.sp-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.sp-service-card {
+  min-width: 0;
+  padding: 23px;
+
+  background: linear-gradient(145deg, #15263e, #111e32);
+  border: 1px solid #2d4362;
+  border-radius: 18px;
+
+  box-shadow: 0 9px 25px rgba(0, 0, 0, .16);
+}
+
+.sp-service-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.sp-service-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+}
+
+.sp-service-heading h3 {
+  margin: 0;
+  color: #f2f6ff;
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.sp-service-heading p {
+  margin: 6px 0 0;
+  color: #adbed4;
+  font-size: .77rem;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   FORMS
+===================================================== */
+
+.sp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sp-field > span {
+  color: #d0dced;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.sp-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 11px 13px;
+
+  color: #f0f5ff;
+  background: #0c192b;
+  border: 1px solid #344a69;
+  border-radius: 10px;
+
+  outline: none;
+  font-size: .84rem;
+
+  transition: .2s ease;
+}
+
+.sp-input:focus {
+  background: #10213a;
+  border-color: #83aaff;
+  box-shadow: 0 0 0 3px rgba(108, 153, 244, .14);
+}
+
+.sp-input::placeholder {
+  color: #899bb5;
+}
+
+.sp-input option {
+  color: #f0f5ff;
+  background: #14243a;
+}
+
+.sp-input[type="date"] {
+  color-scheme: dark;
+}
+
+textarea.sp-input {
+  min-height: 95px;
+  resize: vertical;
+  line-height: 1.9;
+}
+
+.sp-file-input {
+  padding: 8px;
+  font-size: .75rem;
+}
+
+.sp-file-input::file-selector-button {
+  margin-left: 10px;
+  padding: 8px 11px;
+
+  color: #d6e5ff;
+  background: #203755;
+  border: 1px solid #42638d;
+  border-radius: 8px;
+
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sp-submit-btn {
+  min-height: 46px;
+  padding: 11px 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: #fff;
+  background: linear-gradient(110deg, #416fca, #5688e8);
+  border: 1px solid #7299e3;
+  border-radius: 11px;
+
+  font-size: .84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.sp-submit-btn:hover:not(:disabled) {
+  filter: brightness(1.13);
+  box-shadow: 0 5px 18px rgba(66, 111, 202, .22);
+  transform: translateY(-2px);
+}
+
+.sp-submit-btn:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.sp-submit-amber {
+  color: #fff;
+  background: linear-gradient(110deg, #946a35, #b58a4e);
+  border-color: #c39a5d;
+}
+
+/* =====================================================
+   PAYMENT INFORMATION
+===================================================== */
+
+.sp-payment-info {
+  padding: 16px;
+  margin-bottom: 15px;
+
+  background: #30291f;
+  border: 1px solid #665238;
+  border-radius: 13px;
+}
+
+.sp-payment-info-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffdda5;
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.sp-card-number {
+  margin: 14px 0 10px;
+  padding: 12px;
+
+  color: #ffe0af;
+  background: #211e1a;
+  border: 1px dashed #80643e;
+  border-radius: 9px;
+
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 850;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.sp-payment-info p {
+  margin: 7px 0 0;
+  color: #e0cfb3;
+  font-size: .79rem;
+  line-height: 1.9;
+}
+
+.sp-payment-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px;
+  margin-bottom: 17px;
+
+  color: #b8e8d0;
+  background: #142d2a;
+  border: 1px solid #315e4e;
+  border-radius: 10px;
+
+  font-size: .77rem;
+  line-height: 1.9;
+}
+
+.sp-payment-notice svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+/* =====================================================
+   HISTORY
+===================================================== */
+
+.sp-history {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #2b405d;
+}
+
+.sp-history h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+
+  color: #e0eaff;
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.sp-history h4 svg {
+  color: #a9c7ff;
+}
+
+.sp-history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(151, 184, 235, .12);
+}
+
+.sp-history-item:last-child {
+  border-bottom: 0;
+}
+
+.sp-history-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+
+  display: grid;
+  place-items: center;
+
+  color: #b9d1ff;
+  background: #203858;
+  border: 1px solid #3b5982;
+  border-radius: 10px;
+}
+
+.sp-history-icon.amber {
+  color: #ffdaa1;
+  background: #392e20;
+  border-color: #665034;
+}
+
+.sp-history-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-history-content strong {
+  color: #f0f5ff;
+  font-size: .81rem;
+}
+
+.sp-history-content p {
+  margin: 0;
+  color: #c0ccdc;
+  font-size: .77rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.sp-history-content small {
+  color: #b8d0ff;
+  font-size: .73rem;
+}
+
+.sp-manager-reply {
+  color: #f0c991;
+  font-size: .75rem;
+  line-height: 1.9;
+}
+
+.sp-history-empty {
+  color: #adbed4;
+  font-size: .78rem;
+}
+
+/* =====================================================
+   ACCOUNT
+===================================================== */
+
+.sp-account-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+
+  background: #14243b;
+  border: 1px solid #304764;
+  border-radius: 15px;
+}
+
+.sp-account-avatar {
+  width: 45px;
+  height: 45px;
+  flex: 0 0 45px;
+
+  display: grid;
+  place-items: center;
+
+  color: #c1d8ff;
+  background: #203858;
+  border: 1px solid #3b5982;
+  border-radius: 13px;
+}
+
+.sp-account-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-account-info strong {
+  color: #f2f6ff;
+  font-size: .88rem;
+}
+
+.sp-account-info span {
+  color: #b1c1d8;
+  font-size: .76rem;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.sp-footer {
+  max-width: 1440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  margin: 48px auto 4px;
+  padding: 16px 0 5px;
+
+  color: #7f91ac;
+  font-size: .76rem;
+}
+
+.sp-footer svg {
+  flex: 0 0 auto;
+  color: #819dc8;
+  opacity: .8;
+}
+
+.sp-footer-line {
+  width: min(100px, 12vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #354a67);
+}
+
+/* =====================================================
+   RESPONSIVE — TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+  .sp-term-card {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .sp-sessions-side {
+    padding-right: 0;
+    padding-top: 19px;
+    border-right: 0;
+    border-top: 1px solid #2b405d;
+  }
+
+  .sp-service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 620px) {
+  .student-portal {
+    padding: 16px 12px 20px;
+  }
+
+  .sp-header {
+    min-height: 65px;
+    padding: 10px 12px;
+    margin-bottom: 21px;
+    gap: 8px;
+  }
+
+  .sp-brand {
+    gap: 9px;
+  }
+
+  .sp-brand-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+
+  .sp-brand-name {
+    font-size: .83rem;
+  }
+
+  .sp-eyebrow {
+    font-size: .58rem;
+  }
+
+  .sp-header-actions {
+    gap: 6px;
+  }
+
+  .sp-header-btn {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+
+  .sp-header-btn span {
+    display: none;
+  }
+
+  .sp-welcome {
+    min-height: 155px;
+    padding: 23px 19px;
+    border-radius: 16px;
+  }
+
+  .sp-welcome h1 {
+    font-size: 1.4rem;
+  }
+
+  .sp-welcome p {
+    max-width: 90%;
+    font-size: .78rem;
+  }
+
+  .sp-welcome-decoration {
+    left: -12px;
+    opacity: .7;
+  }
+
+  .sp-welcome-decoration svg {
+    width: 65px;
+  }
+
+  .sp-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 31px;
+  }
+
+  .sp-stat-card {
+    min-height: 78px;
+    padding: 13px 15px;
+  }
+
+  .sp-stat-icon {
+    width: 41px;
+    height: 41px;
+    flex-basis: 41px;
+  }
+
+  .sp-stat-info {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 8px;
+  }
+
+  .sp-stat-info span {
+    font-size: .76rem;
+  }
+
+  .sp-stat-info strong {
+    font-size: 1.08rem;
+  }
+
+  .sp-section {
+    margin-bottom: 32px;
+  }
+
+  .sp-section-heading h2 {
+    font-size: 1.07rem;
+  }
+
+  .sp-section-heading p {
+    font-size: .74rem;
+  }
+
+  .sp-term-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .sp-term-title h3 {
+    font-size: .98rem;
+  }
+
+  .sp-term-progress {
+    margin-top: 20px;
+  }
+
+  .sp-session-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .sp-session-status {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 3px;
+  }
+
+  .sp-service-card {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .sp-footer {
+    margin-top: 36px;
+    gap: 8px;
+    font-size: .7rem;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-animate {
+    opacity: 1;
+    animation: none;
+  }
+
+  .student-portal *,
+  .student-portal *::before,
+  .student-portal *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

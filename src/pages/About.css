@@ -1,0 +1,480 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+.about-page {
+  min-height: 100vh;
+  padding: 24px 6%;
+  direction: rtl;
+  font-family: 'Vazirmatn', sans-serif;
+  color: #101f42;
+  background:
+    radial-gradient(ellipse at 50% 0%, #e9efff 0%, transparent 48%),
+    #f5f7fc;
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+.about-navbar {
+  max-width: 1160px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 20px;
+  background: rgba(255,255,255,.66);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 35px rgba(28,50,100,.055);
+}
+
+.about-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #101f42;
+  text-decoration: none;
+}
+
+.about-brand-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #edf1ff;
+  color: #4263eb;
+}
+
+.about-brand strong,
+.about-brand small {
+  display: block;
+}
+
+.about-brand strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.about-brand small {
+  margin-top: 4px;
+  color: #71809a;
+  font-size: 11px;
+}
+
+.about-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.about-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #65738c;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.about-nav-link:hover,
+.about-nav-link.active {
+  color: #4263eb;
+  background: #edf1ff;
+}
+
+.about-hero {
+  max-width: 750px;
+  margin: 75px auto 65px;
+  text-align: center;
+}
+
+.about-hero-icon {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 23px;
+  background: #e9eeff;
+  color: #4263eb;
+}
+
+.about-eyebrow {
+  color: #4263eb;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.about-hero h1 {
+  margin: 14px 0;
+  font-size: clamp(25px, 4vw, 37px);
+  font-weight: 800;
+}
+
+.about-hero > p {
+  color: #71809a;
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+.about-introduction,
+.about-teacher-guide {
+  max-width: 900px;
+  margin: 0 auto 55px;
+  padding: 25px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  border: 1px solid #e7ecf5;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(25,48,95,.035);
+}
+
+.about-intro-icon,
+.about-teacher-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #4263eb;
+  background: #edf1ff;
+}
+
+.about-introduction h2,
+.about-teacher-guide h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.about-introduction p,
+.about-teacher-guide p {
+  margin: 0;
+  color: #71809a;
+  font-size: 13px;
+  line-height: 2.3;
+}
+
+.about-features-section,
+.about-guide {
+  max-width: 1000px;
+  margin: 0 auto 65px;
+}
+
+.about-section-title {
+  margin-bottom: 25px;
+}
+
+.about-section-title h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.about-section-title p {
+  margin: 0;
+  color: #71809a;
+  font-size: 13px;
+}
+
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.about-feature-card {
+  padding: 22px;
+  border: 1px solid #e7ecf5;
+  border-radius: 17px;
+  background: #fff;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #d4defd;
+  box-shadow: 0 12px 30px rgba(30,55,110,.075);
+}
+
+.about-feature-icon {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #edf1ff;
+  color: #4263eb;
+}
+
+.about-feature-card h3 {
+  margin: 0 0 9px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.about-feature-card p {
+  margin: 0;
+  color: #71809a;
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+.about-guide-list {
+  display: grid;
+  gap: 12px;
+}
+
+.about-guide-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 19px;
+  border: 1px solid #e7ecf5;
+  border-radius: 14px;
+  background: #fff;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.about-guide-step:hover {
+  transform: translateX(-4px);
+  border-color: #cdd9ff;
+}
+
+.about-step-number {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #edf1ff;
+  color: #4263eb;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.about-guide-step p {
+  margin: 0;
+  color: #52617a;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.about-teacher-guide {
+  margin-bottom: 35px;
+}
+
+.about-back {
+  display: flex;
+  justify-content: center;
+  margin: 35px 0;
+}
+
+.about-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 21px;
+  border-radius: 12px;
+  background: #4263eb;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.about-back a:hover {
+  background: #304fcf;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(66,99,235,.2);
+}
+
+.about-footer {
+  max-width: 1160px;
+  margin: 50px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #e5eaf3;
+  display: flex;
+  justify-content: space-between;
+  color: #8994a8;
+  font-size: 11px;
+}
+
+@media (max-width: 750px) {
+  .about-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .about-page {
+    padding: 14px 16px;
+  }
+
+  .about-navbar {
+    min-height: 65px;
+    padding: 9px 12px;
+  }
+
+  .about-brand strong {
+    font-size: 12px;
+  }
+
+  .about-brand small {
+    font-size: 9px;
+  }
+
+  .about-brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .about-nav-link {
+    padding: 9px;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .about-hero {
+    margin: 55px auto 45px;
+  }
+
+  .about-hero h1 {
+    font-size: 26px;
+  }
+
+  .about-introduction,
+  .about-teacher-guide {
+    padding: 18px;
+    gap: 13px;
+  }
+
+  .about-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-footer {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* About page entrance animations */
+
+@keyframes aboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-navbar {
+  animation: aboutFadeDown .65s ease both;
+  animation-delay: .08s;
+}
+
+.about-hero {
+  animation: aboutFadeUp .7s ease both;
+  animation-delay: .2s;
+}
+
+.about-introduction {
+  animation: aboutFadeUp .7s ease both;
+  animation-delay: .35s;
+}
+
+.about-section-title {
+  animation: aboutFadeUp .65s ease both;
+  animation-delay: .4s;
+}
+
+.about-feature-card {
+  opacity: 0;
+  animation: aboutFadeUp .65s ease both;
+}
+
+.about-feature-card:nth-child(1) { animation-delay: .48s; }
+.about-feature-card:nth-child(2) { animation-delay: .56s; }
+.about-feature-card:nth-child(3) { animation-delay: .64s; }
+.about-feature-card:nth-child(4) { animation-delay: .72s; }
+.about-feature-card:nth-child(5) { animation-delay: .80s; }
+.about-feature-card:nth-child(6) { animation-delay: .88s; }
+
+.about-guide-step {
+  opacity: 0;
+  animation: aboutFadeUp .6s ease both;
+}
+
+.about-guide-step:nth-child(1) { animation-delay: .48s; }
+.about-guide-step:nth-child(2) { animation-delay: .56s; }
+.about-guide-step:nth-child(3) { animation-delay: .64s; }
+.about-guide-step:nth-child(4) { animation-delay: .72s; }
+.about-guide-step:nth-child(5) { animation-delay: .80s; }
+.about-guide-step:nth-child(6) { animation-delay: .88s; }
+
+.about-teacher-guide {
+  animation: aboutFadeUp .7s ease both;
+  animation-delay: .95s;
+}
+
+.about-back,
+.about-footer {
+  animation: aboutFadeUp .7s ease both;
+  animation-delay: 1.05s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-navbar,
+  .about-hero,
+  .about-introduction,
+  .about-section-title,
+  .about-feature-card,
+  .about-guide-step,
+  .about-teacher-guide,
+  .about-back,
+  .about-footer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

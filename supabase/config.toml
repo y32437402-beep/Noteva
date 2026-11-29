@@ -1,0 +1,3 @@
+[functions.manage-student-account]
+# The function validates admin JWTs itself for management actions; phone login is public.
+verify_jwt = false

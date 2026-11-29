@@ -1,0 +1,283 @@
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 35px 18px;
+  direction: rtl;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(169, 199, 255, 0.25),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(66, 99, 235, 0.08),
+      transparent 35%
+    ),
+    #f1f6ff;
+  font-family: 'Vazirmatn', sans-serif;
+  color: #101f42;
+  box-sizing: border-box;
+}
+
+.login-page * {
+  box-sizing: border-box;
+}
+
+.login-back-home {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.login-back-home:hover {
+  color: #4263eb;
+}
+
+/* کارت اصلی */
+
+.login-container {
+  width: 100%;
+  max-width: 370px;
+  background: linear-gradient(
+    0deg,
+    rgb(255, 255, 255) 0%,
+    rgb(244, 247, 251) 100%
+  );
+  border-radius: 35px;
+  padding: 30px 32px;
+  border: 5px solid #fff;
+  box-shadow:
+    rgba(133, 189, 215, 0.45) 0 30px 30px -20px,
+    0 8px 25px rgba(16, 31, 66, 0.04);
+  margin: 20px;
+  animation: loginAppear 0.65s ease both;
+}
+
+@keyframes loginAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* عنوان */
+
+.login-heading {
+  text-align: center;
+  font-weight: 900;
+  font-size: 27px;
+  color: #4263eb;
+  margin-bottom: 24px;
+}
+
+/* فرم */
+
+.login-form {
+  margin-top: 15px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form .login-input {
+  width: 100%;
+  height: 51px;
+  background: #fff;
+  border: none;
+  padding: 0 18px;
+  border-radius: 18px;
+  margin-top: 15px;
+  box-shadow: #dceaff 0 10px 10px -5px;
+  border-inline: 2px solid transparent;
+  outline: none;
+  color: #101f42;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.login-form .login-input::placeholder {
+  color: #aaa;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.login-form .login-input:focus {
+  border-inline: 2px solid #4263eb;
+  box-shadow: #c9dcff 0 10px 10px -5px;
+}
+
+.login-form .login-input:disabled {
+  opacity: 0.7;
+}
+
+/* فراموشی رمز */
+
+.login-forgot {
+  display: block;
+  width: fit-content;
+  margin-top: 13px;
+  margin-right: 9px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #4263eb;
+  font-family: inherit;
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.login-forgot:hover {
+  text-decoration: underline;
+}
+
+/* پیام خطا و راهنما */
+
+.login-error,
+.login-message {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.login-error {
+  color: #b42332;
+  background: #fff0f1;
+  border: 1px solid #ffd9dd;
+}
+
+.login-message {
+  color: #36568d;
+  background: #edf4ff;
+  border: 1px solid #d8e6ff;
+}
+
+/* دکمه ورود */
+
+.login-form .login-button {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  background: linear-gradient(
+    45deg,
+    #4263eb 0%,
+    #6d8bff 100%
+  );
+  color: white;
+  padding: 13px;
+  margin: 25px auto 15px;
+  border-radius: 18px;
+  box-shadow:
+    rgba(66, 99, 235, 0.25) 0 20px 10px -15px;
+  border: none;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.login-form .login-button:hover:not(:disabled) {
+  transform: scale(1.03);
+  box-shadow:
+    rgba(66, 99, 235, 0.3) 0 23px 10px -20px;
+}
+
+.login-form .login-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.login-form .login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* توضیح پایین فرم */
+
+.login-account-container {
+  margin-top: 19px;
+}
+
+.login-account-title {
+  display: block;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.9;
+  color: #a0aab9;
+}
+
+/* لینک پایین کارت */
+
+.login-agreement {
+  display: block;
+  text-align: center;
+  margin-top: 17px;
+}
+
+.login-agreement a {
+  text-decoration: none;
+  color: #4263eb;
+  font-size: 10px;
+  transition: color 0.2s ease;
+}
+
+.login-agreement a:hover {
+  color: #101f42;
+  text-decoration: underline;
+}
+
+/* موبایل */
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 65px 10px 25px;
+  }
+
+  .login-back-home {
+    top: 20px;
+    right: 18px;
+  }
+
+  .login-container {
+    max-width: 350px;
+    padding: 27px 23px;
+    margin: 12px;
+    border-radius: 30px;
+  }
+
+  .login-heading {
+    font-size: 24px;
+  }
+}
+
+/* احترام به تنظیمات کاهش حرکت */
+
+@media (prefers-reduced-motion: reduce) {
+  .login-container {
+    animation: none;
+  }
+
+  .login-form .login-input,
+  .login-form .login-button,
+  .login-back-home {
+    transition: none;
+  }
+}

@@ -1,0 +1,545 @@
+/* =========================================
+   Guitar Class Manager - Admin Sidebar
+   تمام کلاس‌ها اختصاصی هستند تا با CSS صفحات
+   و کامپوننت‌های دیگر تداخل نداشته باشند.
+========================================= */
+
+.gcm-layout,
+.gcm-layout * {
+  box-sizing: border-box;
+}
+
+.gcm-layout {
+  --gcm-navy: #142342;
+  --gcm-navy-light: #1b3158;
+  --gcm-blue: #3988ff;
+  --gcm-cyan: #58c7ff;
+  --gcm-text: #eaf2ff;
+  --gcm-muted: #9eafca;
+
+  display: flex;
+  flex-direction: row;
+  direction: rtl;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f5f8fd;
+  position: relative;
+}
+
+/* محتوای صفحات */
+
+.gcm-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 28px;
+  overflow-wrap: anywhere;
+}
+
+/* نوار بالای موبایل */
+
+.gcm-mobile-bar {
+  display: none;
+}
+
+/* سایدبار */
+
+.gcm-sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+
+  display: flex;
+  flex: 0 0 282px;
+  flex-direction: column;
+
+  width: 282px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 22px 16px 14px;
+
+  color: var(--gcm-text);
+  background:
+    radial-gradient(
+      circle at 10% 12%,
+      rgba(44, 116, 220, 0.19),
+      transparent 34%
+    ),
+    linear-gradient(155deg, #1b3158 0%, #142342 48%, #101d36 100%);
+
+  border-left: 1px solid rgba(124, 174, 255, 0.15);
+  box-shadow: -8px 0 35px rgba(18, 39, 75, 0.07);
+  overflow: hidden;
+}
+
+/* سربرگ برند */
+
+.gcm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+
+  min-height: 72px;
+  padding: 5px 4px 19px;
+  border-bottom: 1px solid rgba(180, 207, 255, 0.12);
+}
+
+.gcm-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 46px;
+
+  width: 46px;
+  height: 46px;
+  color: #ffffff;
+
+  border: 1px solid rgba(111, 181, 255, 0.42);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #347fff, #1854c8);
+  box-shadow:
+    0 0 18px rgba(43, 126, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.gcm-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gcm-brand-text strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gcm-brand-text span {
+  color: #9fb4d7;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.gcm-close-button {
+  display: none;
+}
+
+/* عنوان منو */
+
+.gcm-nav-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+  margin: 23px 9px 12px;
+
+  color: #91a8ce;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gcm-nav-heading span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3988ff;
+  box-shadow: 0 0 9px rgba(57, 136, 255, 0.9);
+}
+
+/* فهرست لینک‌ها */
+
+.gcm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 2px 0 12px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 157, 239, 0.35) transparent;
+}
+
+.gcm-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.gcm-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gcm-nav::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: rgba(100, 157, 239, 0.35);
+}
+
+.gcm-nav-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex: 0 0 auto;
+  min-height: 49px;
+  padding: 0 11px;
+
+  color: #c0cde2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.gcm-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+
+  width: 34px;
+  height: 34px;
+
+  color: #9db5d9;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.gcm-nav-label {
+  flex: 1;
+  min-width: 0;
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gcm-active-indicator {
+  width: 4px;
+  height: 0;
+  flex: 0 0 4px;
+
+  border-radius: 10px;
+  background: var(--gcm-cyan);
+  box-shadow: 0 0 10px rgba(88, 199, 255, 0.9);
+
+  transition: height 180ms ease;
+}
+
+/* هاور */
+
+.gcm-nav-link:hover {
+  color: #ffffff;
+  background: rgba(48, 126, 255, 0.14);
+  border-color: rgba(72, 151, 255, 0.3);
+
+  box-shadow:
+    0 0 15px rgba(36, 117, 255, 0.12),
+    inset 0 0 14px rgba(44, 125, 255, 0.07);
+
+  transform: translateX(-2px);
+}
+
+.gcm-nav-link:hover .gcm-nav-icon {
+  color: #ffffff;
+  background: rgba(48, 133, 255, 0.24);
+  box-shadow: 0 0 13px rgba(57, 136, 255, 0.22);
+}
+
+/* لینک فعال */
+
+.gcm-nav-link.active {
+  color: #ffffff;
+  border-color: rgba(76, 155, 255, 0.48);
+
+  background:
+    linear-gradient(
+      100deg,
+      rgba(40, 115, 255, 0.27),
+      rgba(33, 105, 225, 0.13)
+    );
+
+  box-shadow:
+    0 0 19px rgba(38, 117, 255, 0.19),
+    inset 0 0 17px rgba(63, 143, 255, 0.1);
+}
+
+.gcm-nav-link.active .gcm-nav-icon {
+  color: #ffffff;
+  background: linear-gradient(145deg, #398cff, #2464d8);
+  box-shadow: 0 0 15px rgba(57, 140, 255, 0.43);
+}
+
+.gcm-nav-link.active .gcm-active-indicator {
+  height: 23px;
+}
+
+/* بخش پایینی سایدبار */
+
+.gcm-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  flex: 0 0 auto;
+  padding-top: 13px;
+  border-top: 1px solid rgba(180, 207, 255, 0.12);
+}
+
+.gcm-bottom-action {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: 100%;
+  min-height: 42px;
+  padding: 0 11px;
+
+  color: #b8c8e2;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.gcm-bottom-action svg {
+  flex-shrink: 0;
+}
+
+.gcm-bottom-action:hover {
+  color: #ffffff;
+  background: rgba(55, 130, 255, 0.13);
+  border-color: rgba(80, 155, 255, 0.25);
+}
+
+.gcm-logout:hover {
+  color: #ffb6bd;
+  background: rgba(239, 76, 91, 0.1);
+  border-color: rgba(239, 76, 91, 0.2);
+}
+
+.gcm-sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 12px 0 2px;
+
+  color: #7187aa;
+  font-size: 9px;
+}
+
+.gcm-footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #36c99a;
+  box-shadow: 0 0 8px rgba(54, 201, 154, 0.6);
+}
+
+/* =========================================
+   Responsive - Tablet & Mobile
+========================================= */
+
+.gcm-scrim {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .gcm-layout {
+    display: block;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .gcm-mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    height: 62px;
+    padding: 0 16px;
+
+    color: #1b3158;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #e7edf6;
+    box-shadow: 0 3px 14px rgba(30, 57, 94, 0.045);
+    backdrop-filter: blur(12px);
+  }
+
+  .gcm-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    color: #ffffff;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #347fff, #205acb);
+    box-shadow: 0 4px 12px rgba(45, 113, 226, 0.23);
+    cursor: pointer;
+  }
+
+  .gcm-mobile-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: #1b3158;
+  }
+
+  .gcm-mobile-title svg {
+    color: #347fff;
+    flex-shrink: 0;
+  }
+
+  .gcm-mobile-title strong {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gcm-content {
+    width: 100%;
+    min-height: calc(100vh - 62px);
+    min-height: calc(100dvh - 62px);
+    padding: 20px 16px 30px;
+  }
+
+  .gcm-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 50;
+
+    width: min(300px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+
+    transform: translateX(105%);
+    visibility: hidden;
+
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      visibility 260ms ease;
+
+    box-shadow: -15px 0 45px rgba(7, 20, 43, 0.25);
+  }
+
+  .gcm-sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .gcm-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    margin-right: auto;
+    flex: 0 0 34px;
+
+    color: #c4d5f1;
+    border: 1px solid rgba(180, 207, 255, 0.15);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+  }
+
+  .gcm-close-button:hover {
+    color: #ffffff;
+    background: rgba(57, 136, 255, 0.2);
+  }
+
+  .gcm-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+    background: rgba(8, 19, 38, 0.52);
+    backdrop-filter: blur(2px);
+    cursor: pointer;
+  }
+}
+
+/* موبایل‌های کوچک */
+
+@media (max-width: 420px) {
+  .gcm-content {
+    padding: 16px 12px 24px;
+  }
+
+  .gcm-mobile-bar {
+    height: 58px;
+  }
+
+  .gcm-content {
+    min-height: calc(100vh - 58px);
+    min-height: calc(100dvh - 58px);
+  }
+}
+
+/* کاهش انیمیشن برای کاربرانی که این گزینه را فعال کرده‌اند */
+
+@media (prefers-reduced-motion: reduce) {
+  .gcm-layout *,
+  .gcm-layout *::before,
+  .gcm-layout *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+.gcm-brand-icon img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.gcm-mobile-title img { display: block; width: 24px; height: 24px; flex: 0 0 24px; object-fit: cover; border-radius: 6px; }
